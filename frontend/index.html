@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>BriefReady</h1>
+    <p>Paste a client request to get an evidence-backed draft brief.</p>
+  </header>
+
+  <main class="workspace">
+    <section class="panel" id="input-panel">
+      <h2>Client request</h2>
+      <textarea id="request-text" placeholder="Paste a client request..."></textarea>
+      <button id="analyze-btn">Analyze</button>
+    </section>
+
+    <section class="panel" id="review-panel">
+      <h2>Review</h2>
+      <div id="output">
+        <p>Results will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
