@@ -1,24 +1,39 @@
 # BriefReady
 
-BriefReady is a full-stack AI briefing workspace for generating, reviewing, and approving structured briefs. It pairs a **Next.js** frontend with a **FastAPI + SQLAlchemy + SQLite** backend and local GGUF inference powered by **`brim-qwen3-v2-q8_0.gguf`** (Qwen3-family, `Q8_0` quantization).
+BriefReady is a full-stack AI briefing workspace for generating, reviewing, and approving structured briefs. It pairs a **Next.js** frontend with a **FastAPI + SQLAlchemy + SQLite** backend and local GGUF inference powered by **BRIM (`brim-qwen3-v2-q8_0.gguf`)**.
 
+> **Note:** Replace `[TODO]` placeholders once your exact monorepo folder names and API base URL are finalized.
 
 ## Architecture Overview
 
 - **Frontend:** Next.js (App Router, bootstrapped with `create-next-app`), `next/font` with **Geist**
 - **Backend:** FastAPI, Uvicorn, Pydantic, SQLAlchemy, SQLite (`briefready.db`, gitignored), `pytest`
 - **Observability (installed in backend):** OpenTelemetry SDK/exporters and `sentry-sdk`
-- **Model Artifact:** `brim-qwen3-v2-q8_0.gguf` (local GGUF checkpoint; keep weights out of standard Git history)
+- **ML Model:** **BRIM** (`brim-qwen3-v2-q8_0.gguf`) — Qwen3-family checkpoint quantized to `Q8_0` GGUF for local inference
 
-## Database Schema (SQLite)
+## ML Model: BRIM (`brim-qwen3-v2-q8_0.gguf`)
 
-Relational tables persisted in `briefready.db` (with cascading deletes on `project_id`):
+The model weights are hosted externally on Google Drive so large binary files stay out of Git history:
 
-| Table | Key Columns | Purpose |
-| :--- | :--- | :--- |
-| `projects` | `id`, `title`, `created_at` | Top-level brief projects |
-| `analysis_snapshots` | `id`, `project_id` (FK), `original_text`, `verified_payload` (JSON), `engine_source`, `created_at` | Immutable analysis runs and engine outputs |
-| `approved_edits` | `id`, `project_id` (UNIQUE FK), `base_snapshot_id` (FK, `ON DELETE SET NULL`), `edited_brief` (JSON), `checklist_state` (JSON), `is_approved`, `updated_at` | Human-reviewed brief edits, checklist state, and approval status |
+- **Download:** [brim-qwen3-v2-q8_0.gguf (Google Drive)](https://drive.google.com/file/d/1339RBpNWLf7jgsEwaowyztY2Nfj7dpPD/view?usp=drive_link)
+
+| Property | Value |
+| :--- | :--- |
+| **Project / Model Name** | BRIM (`brim-qwen3-v2-q8_0.gguf`) |
+| **Base Family** | Qwen3 |
+| **Format & Quantization** | GGUF (`Q8_0` — 8-bit integer quantization for near-FP16 quality with reduced memory footprint) |
+| **File Size** | ~1.71 GiB (1,834,426,208 bytes) |
+| **Approximate Footprint** | Compact enough to run locally on standard laptop/desktop CPUs or modest GPUs (~2.5–4 GB RAM/VRAM with KV cache, depending on context length) |
+| **Compatible Runtimes** | `llama.cpp` (`llama-server` / `llama-cli`), Ollama, LM Studio |
+
+### Running BRIM Locally
+
+1. Download `brim-qwen3-v2-q8_0.gguf` from the Google Drive link above and place it in your local models directory (e.g., `./models/brim-qwen3-v2-q8_0.gguf`).
+2. Start a local inference server (example using `llama.cpp`):
+
+```bash
+llama-server -m ./models/brim-qwen3-v2-q8_0.gguf -c 4096 --port 8080
+
 
 ## Getting Started
 
