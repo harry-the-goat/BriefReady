@@ -1,0 +1,23 @@
+﻿# Ignore everything outside ml/ and .gitignore
+/*
+!.gitignore
+!ml/
+
+# Ignore datasets, JSONL files, model weights, and caches inside ml/
+*.jsonl
+ml/data/
+ml/models/
+ml/**/models/
+ml/**/checkpoints/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.h5
+*.tflite
+*.tar.gz
+__pycache__/
+.pytest_cache/
